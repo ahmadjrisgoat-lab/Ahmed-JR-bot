@@ -1,5 +1,14 @@
+// RICO Bot entry point.
+
+import "./system/database.js"; // loads global.db before any plugin runs
 import { Client } from "rico-lite";
 import * as baileys from "baileys";
+import { subBots } from "./system/sub.js";
+import { api } from "./system/api.js";
+
+const CHANNEL_JID = "120363413343584547@newsletter";
+const CHANNEL_NAME = "𝑹𝑰𝑪𝑶 ✘ 𝑺𝑯𝑨𝑫𝑶𝑾 𝑩𝑶𝑻";
+const BOT_IMG = "https://files.catbox.moe/622iwo.jpg";
 
 const client = new Client({
   plugsdir: "plugins",
@@ -24,9 +33,24 @@ const client = new Client({
   },
 });
 
+// Used by plugins for the channel card on replies.
 client.config.info = {
   nameBot: "𝐑𝐈𝐂𝐎 𝐁𝐎𝐓",
   title: "𝐑𝐈𝐂𝐎 𝐁𝐎𝐓",
+  images: [BOT_IMG],
+  channel: {
+    isForwarded: true,
+    forwardingScore: 1,
+    forwardedNewsletterMessageInfo: {
+      newsletterJid: CHANNEL_JID,
+      newsletterName: CHANNEL_NAME,
+      serverMessageId: 0,
+    },
+  },
+  newsletter: {
+    name: CHANNEL_NAME,
+    jid: CHANNEL_JID,
+  },
 };
 
 client.on("error", (err) => {
@@ -34,3 +58,11 @@ client.on("error", (err) => {
 });
 
 await client.connect();
+
+// Sub-bots and the web API. A failure here should not stop the main bot.
+try {
+  const subs = await subBots(client);
+  await api({ client, subs });
+} catch (e) {
+  console.error("Sub-bots / web API failed to start:", e?.stack || e);
+}
