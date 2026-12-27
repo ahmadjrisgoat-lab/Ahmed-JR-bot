@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RICO BOT | منصة التنصيب</title>
+  <meta property="og:title" content="RICO BOT | منصة التنصيب" />
+  <meta property="og:description" content="ربط بوتك بواتساب في ثواني" />
+  <meta property="og:image" content="https://files.catbox.moe/622iwo.jpg" />
+  <link rel="icon" href="https://files.catbox.moe/622iwo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Cairo:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- شاشة البداية -->
+  <div id="splash">
+    <div class="sp-title">𝑹𝑰𝑪𝑶 𝑩𝑶𝑻</div>
+    <div class="sp-avatar"><img src="https://files.catbox.moe/622iwo.jpg" alt="RICO BOT" /></div>
+    <div class="sp-bar"><span></span></div>
+  </div>
+
+  <div class="app">
+
+    <!-- الهيدر -->
+    <header class="top">
+      <div class="brand">RICO BOT</div>
+      <div class="online"><span class="dot"></span> Online <span class="tick">✔</span></div>
+    </header>
+
+    <main>
+
+      <!-- الرئيسية -->
+      <section class="win active" id="tab-home">
+        <div class="ray">
+          <div class="in center">
+            <div class="avatar"><img src="https://files.catbox.moe/622iwo.jpg" alt="RICO BOT" /></div>
+            <h2>ويلكم في ريكو بوت</h2>
+            <p class="muted">اربط بوتك بواتساب في دقيقة، بدون ما تكتب كود</p>
+            <button class="btn-main big" data-go="install">بدا التنصيب 🚀</button>
+          </div>
+        </div>
+
+        <div class="ray">
+          <div class="in cats">
+            <button class="cat" data-go="ai">
+              <span class="emo">🎮</span>
+              <b>العاب</b>
+              <small>ألعاب وتسلية داخل الجروب</small>
+            </button>
+            <button class="cat" data-go="check">
+              <span class="emo">🛡️</span>
+              <b>حماية</b>
+              <small>فحص الأرقام والإبلاغ عن المشاكل</small>
+            </button>
+            <button class="cat" data-go="install">
+              <span class="emo">🔐</span>
+              <b>تنصيب آمن</b>
+              <small>ربط بالكود بدون كشف كلمة السر</small>
+            </button>
+            <a class="cat" href="https://whatsapp.com/channel/0029Vb9eFmiA89MZHptYWM37" target="_blank" rel="noopener">
+              <span class="emo">📢</span>
+              <b>قناة البوت</b>
+              <small>آخر الأخبار والتحديثات</small>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI RICO -->
+      <section class="win" id="tab-ai">
+        <div class="ray">
+          <div class="in">
+            <h3>AI RICO</h3>
+            <div class="chips">
+              <button class="chip" data-q="كيف أربط البوت؟">كيف أربط البوت؟</button>
+              <button class="chip" data-q="الكود ما شغال">الكود ما شغال</button>
+              <button class="chip" data-q="البوت مجاني؟">البوت مجاني؟</button>
+            </div>
+            <div class="chat" id="chatLog"></div>
+            <div class="row">
+              <input id="aiQ" type="text" placeholder="اكتب سؤالك..." />
+              <button id="aiSend" class="btn-main">إرسال</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- تنصيب -->
+      <section class="win" id="tab-install">
+        <div class="ray">
+          <div class="in">
+            <h3>التنصيب</h3>
+            <div class="row">
+              <select id="cc"></select>
+              <input id="num" type="tel" inputmode="numeric" placeholder="الرقم بدون الصفر" />
+            </div>
+            <button id="installBtn" class="btn-main big">ربط البوت 🚀</button>
+            <p id="statusLine" class="muted small"></p>
+
+            <div id="codeWrap" class="hidden code-wrap">
+              <p class="muted small">رمز الاقتران</p>
+              <div class="code-row">
+                <div class="ring">
+                  <svg viewBox="0 0 120 120">
+                    <circle class="ring-bg" cx="60" cy="60" r="54" />
+                    <circle id="ringFg" class="ring-fg" cx="60" cy="60" r="54" />
+                  </svg>
+                  <span id="tt">60</span>
+                </div>
+                <div id="codeBox" class="code" title="اضغط للنسخ"></div>
+              </div>
+              <button id="copyBtn" class="btn-ghost">📋 نسخ الكود</button>
+            </div>
+
+            <div id="okNote" class="hidden success">✅ تم ربط البوت بنجاح</div>
+            <div class="row">
+              <button id="reconnectBtn" class="btn-ghost hidden">إعادة الربط</button>
+              <button id="disconnectBtn" class="btn-danger hidden">قطع الاتصال</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- موسيقى -->
+      <section class="win" id="tab-music">
+        <div class="ray">
+          <div class="in">
+            <h3>الموسيقى</h3>
+            <div class="viz-box">
+              <canvas id="viz"></canvas>
+            </div>
+            <p id="nowTitle" class="muted small">اختار أغنية</p>
+            <audio id="player" controls preload="none"></audio>
+            <div id="songList" class="songs"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- فحص (فحص الرقم + البلاغ) -->
+      <section class="win" id="tab-check">
+        <div class="ray">
+          <div class="in">
+            <h3>فحص الرقم</h3>
+            <div class="row">
+              <input id="rPhone" type="tel" inputmode="numeric" placeholder="رقمك مع رمز الدولة" />
+              <button id="rCheck" class="btn-main">فحص</button>
+            </div>
+            <div id="rChk" class="chk hidden"></div>
+
+            <h3>البلاغ</h3>
+            <textarea id="rMsg" placeholder="اكتب بلاغك"></textarea>
+            <button id="rSend" class="btn-main">إرسال البلاغ</button>
+            <p id="rAns" class="answer hidden"></p>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- شريط التنقل -->
+    <nav class="bottom">
+      <button data-tab="home" class="active"><span>🏠</span>الرئيسية</button>
+      <button data-tab="ai"><span>🤖</span>AI RICO</button>
+      <button data-tab="install"><span>🚀</span>تنصيب</button>
+      <button data-tab="music"><span>🎵</span>موسيقى</button>
+      <button data-tab="check"><span>🔍</span>فحص</button>
+    </nav>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
