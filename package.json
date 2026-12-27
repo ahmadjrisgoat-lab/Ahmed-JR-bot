@@ -11,6 +11,7 @@
     "start": "node index.js"
   },
   "dependencies": {
+    "baileys": "npm:@whiskeysockets/baileys@latest",
     "rico-lite": "github:khaldq286-cell/rico-lite"
   }
 }
