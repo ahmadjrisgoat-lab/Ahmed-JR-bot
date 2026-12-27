@@ -1,7 +1,9 @@
 {
   "name": "rico-bot",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "description": "RICO Bot — A fast and powerful WhatsApp bot packed with downloaders, AI tools, media editing, and a flexible plugin system. Built for performance and easy customization.",
   "license": "ISC",
+  "author": "",
   "type": "module",
   "main": "index.js",
   "engines": {
@@ -11,7 +13,25 @@
     "start": "node index.js"
   },
   "dependencies": {
+    "@distube/ytdl-core": "^4.16.12",
+    "@napi-rs/canvas": "^1.0.11",
+    "archiver": "^7.0.1",
+    "axios": "^1.7.7",
     "baileys": "npm:@whiskeysockets/baileys@latest",
-    "rico-lite": "github:khaldq286-cell/rico-lite"
+    "better-sqlite3": "^11.10.0",
+    "canvas": "^3.2.3",
+    "cheerio": "^1.2.0",
+    "ffmpeg": "^0.0.4",
+    "form-data": "^4.0.0",
+    "qs": "^6.16.1",
+    "repossess": "latest",
+    "rico-lite": "github:khaldq286-cell/rico-lite",
+    "sharp": "^0.35.5",
+    "undici": "^8.12.2",
+    "wa-sticker-formatter": "^4.4.4",
+    "ws": "^8.22.0"
+  },
+  "overrides": {
+    "better-sqlite3": "^11.10.0"
   }
 }
