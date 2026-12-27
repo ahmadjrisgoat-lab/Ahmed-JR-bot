@@ -57,7 +57,9 @@ client.on("error", (err) => {
   console.error("Bot error:", err?.stack || err);
 });
 
-await client.connect();
+// Start the connection without waiting for it: pairing can take a while, and
+// Render needs the web port bound quickly or it reports "Port scan timeout".
+client.connect().catch((e) => console.error("Connect failed:", e?.stack || e));
 
 // Sub-bots and the web API. A failure here should not stop the main bot.
 try {
