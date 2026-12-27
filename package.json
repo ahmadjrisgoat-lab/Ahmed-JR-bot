@@ -1,0 +1,16 @@
+{
+  "name": "rico-bot",
+  "version": "1.0.0",
+  "license": "ISC",
+  "type": "module",
+  "main": "index.js",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "rico-lite": "github:khaldq286-cell/rico-lite"
+  }
+}
