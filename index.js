@@ -15,7 +15,7 @@ const client = new Client({
   plugsdir: "plugins",
   prefix: [".", "!"],
   library: [baileys],
-  sessionStorage: {
+  session_storage: {
     type: "sqlite",
     path: "./session",
   },
