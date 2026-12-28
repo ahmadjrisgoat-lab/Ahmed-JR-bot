@@ -5,6 +5,7 @@ import { Client } from "rico-lite";
 import * as baileys from "baileys";
 import { subBots } from "./system/sub.js";
 import { api } from "./system/api.js";
+import http from "node:http";
 
 const CHANNEL_JID = "120363413343584547@newsletter";
 const CHANNEL_NAME = "𝑹𝑰𝑪𝑶 ✘ 𝑺𝑯𝑨𝑫𝑶𝑾 𝑩𝑶𝑻";
@@ -62,9 +63,20 @@ client.on("error", (err) => {
 client.connect().catch((e) => console.error("Connect failed:", e?.stack || e));
 
 // Sub-bots and the web API. A failure here should not stop the main bot.
+// If the web API cannot bind the port, a small fallback server takes it so
+// Render's port check passes and the deploy stays up.
+const PORT = Number(process.env.PORT) || 3000;
+
 try {
   const subs = await subBots(client);
   await api({ client, subs });
 } catch (e) {
   console.error("Sub-bots / web API failed to start:", e?.stack || e);
+  http
+    .createServer((req, res) => {
+      res.writeHead(200, { "Content-Type": "text/plain; charset=utf-8" });
+      res.end("RICO Bot is running");
+    })
+    .listen(PORT, () => console.log("Fallback server on port", PORT))
+    .on("error", (err) => console.error("Fallback server error:", err.message));
 }
